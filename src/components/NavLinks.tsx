@@ -14,6 +14,18 @@ const LINKS = [
 
 export function NavLinks() {
   const path = usePathname();
+  if (path === "/") {
+    return (
+      <details className="relative">
+        <summary className="btn btn-sm cursor-pointer">More ▾</summary>
+        <nav aria-label="More views" className="absolute right-0 top-10 w-48 rounded-lg border border-edge bg-ink p-2 shadow-xl">
+          {LINKS.slice(1).map(l => (
+            <Link key={l.href} href={l.href} className="block rounded px-3 py-2 text-sm hover:bg-white/10">{l.label}</Link>
+          ))}
+        </nav>
+      </details>
+    );
+  }
   return (
     <nav aria-label="Primary" className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:pb-0 [scrollbar-width:none]">
       {LINKS.map((l) => {
